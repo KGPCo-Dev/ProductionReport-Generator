@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="card border-danger shadow">
+        <div class="card-header bg-danger text-white">
+            <h5 class="mb-0">Detalle del Error de Autenticación</h5>
+        </div>
+        <div class="card-body">
+            <p><strong>Proveedor:</strong> {{ auth_error.provider.name }}</p>
+            <p><strong>Código interno Allauth:</strong> {{ auth_error.code }}</p>
+            <p><strong>Excepción interna:</strong> <code>{{ auth_error.exception }}</code></p>
+            <hr>
+            <p><strong>Error de Azure (GET error):</strong> <code>{{ request.GET.error }}</code></p>
+            <p><strong>Descripción de Azure:</strong> <code>{{ request.GET.error_description }}</code></p>
+        </div>
+    </div>
+</div>
+{% endblock %}
